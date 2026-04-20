@@ -1,0 +1,467 @@
+[
+    {
+        "path": "404.html",
+        "type": "file",
+        "md5": "791932296387f3334c45c287db465259"
+    },
+    {
+        "path": "acm-observabilidad-en-azure.html",
+        "type": "file",
+        "md5": "38004df6a30b98f99a6fc2a6d54744ae"
+    },
+    {
+        "path": "assets",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "assets/css",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/assets/css/editor.css",
+        "type": "file",
+        "md5": "e5909a88ba1158a79ba2dbf82d6b2d86"
+    },
+    {
+        "path": "/assets/css/main.css",
+        "type": "file",
+        "md5": "0cdb59ef5ff45200c1fa7f118fea017e"
+    },
+    {
+        "path": "/assets/css/photoswipe.css",
+        "type": "file",
+        "md5": "366561c4c503c68e3af3389ac4d7fb8e"
+    },
+    {
+        "path": "/assets/css/style.css",
+        "type": "file",
+        "md5": "db8649ed47c6ff1626cbe40d1e0db2db"
+    },
+    {
+        "path": "assets/dynamic",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "assets/js",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/assets/js/photoswipe-ui-default.min.js",
+        "type": "file",
+        "md5": "d067f0883540b1ddda0e2c9ad1b14260"
+    },
+    {
+        "path": "/assets/js/photoswipe.min.js",
+        "type": "file",
+        "md5": "017385b552f7e0d979e2e2fe6f324015"
+    },
+    {
+        "path": "/assets/js/scripts.js",
+        "type": "file",
+        "md5": "e9e5c3efbaa696d1490988cf5b30e23b"
+    },
+    {
+        "path": "/assets/js/scripts.min.js",
+        "type": "file",
+        "md5": "ffcbea6c02c8178d10092962b235a5b0"
+    },
+    {
+        "path": "/assets/js/svg-fix.js",
+        "type": "file",
+        "md5": "7c0d2bb7276904b382e80bf2d85e8a96"
+    },
+    {
+        "path": "/assets/js/svg-map.js",
+        "type": "file",
+        "md5": "f0c119fe4ab4e9bba79dea32d15e32df"
+    },
+    {
+        "path": "assets/svg",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/assets/svg/gallery-icons-dark.svg",
+        "type": "file",
+        "md5": "0c70735af58190b563b2940b7a07007a"
+    },
+    {
+        "path": "/assets/svg/gallery-icons-light.svg",
+        "type": "file",
+        "md5": "0bb1f41e2e459d23628833c37d8532f0"
+    },
+    {
+        "path": "/assets/svg/svg-map.svg",
+        "type": "file",
+        "md5": "cf04dfd5c3cc64e0be44692fe7d976a6"
+    },
+    {
+        "path": "authors",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "authors/manrique-garcia",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/authors/manrique-garcia/index.html",
+        "type": "file",
+        "md5": "4a0b3fe2cfd1d5a365c6e9604f3acd6b"
+    },
+    {
+        "path": "index.html",
+        "type": "file",
+        "md5": "19417e771175ce8fdc4b59df216c8a57"
+    },
+    {
+        "path": "media",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "media/posts",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "media/posts/3",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/media/posts/3/GrafanaGeneral.png",
+        "type": "file",
+        "md5": "c70530b0a6bf7b37d53e514b5ea3dffe"
+    },
+    {
+        "path": "/media/posts/3/customAlert.png",
+        "type": "file",
+        "md5": "ac493ba23569a01284c84177a6ee6293"
+    },
+    {
+        "path": "/media/posts/3/custommetric.png",
+        "type": "file",
+        "md5": "9757d4c7668c44e2d02c91a8356adab4"
+    },
+    {
+        "path": "/media/posts/3/grafana.png",
+        "type": "file",
+        "md5": "314cf2e5515f6502a92df60b7642f86f"
+    },
+    {
+        "path": "/media/posts/3/obserarchitecture-2.png",
+        "type": "file",
+        "md5": "da7323fc3864919fbd100b23d9bd06f3"
+    },
+    {
+        "path": "media/posts/3/responsive",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/media/posts/3/responsive/GrafanaGeneral-2xl.png",
+        "type": "file",
+        "md5": "f8da0825829afa216b830c395b895814"
+    },
+    {
+        "path": "/media/posts/3/responsive/GrafanaGeneral-lg.png",
+        "type": "file",
+        "md5": "921d68fb00653b61788e42866443d16f"
+    },
+    {
+        "path": "/media/posts/3/responsive/GrafanaGeneral-md.png",
+        "type": "file",
+        "md5": "5e1f969e82afd09f35417a42bf063682"
+    },
+    {
+        "path": "/media/posts/3/responsive/GrafanaGeneral-sm.png",
+        "type": "file",
+        "md5": "70023c816ba0a1293b59cc97fe1160d4"
+    },
+    {
+        "path": "/media/posts/3/responsive/GrafanaGeneral-xl.png",
+        "type": "file",
+        "md5": "f8da0825829afa216b830c395b895814"
+    },
+    {
+        "path": "/media/posts/3/responsive/GrafanaGeneral-xs.png",
+        "type": "file",
+        "md5": "0ea3b0467da94a08268f99799e530991"
+    },
+    {
+        "path": "/media/posts/3/responsive/customAlert-2xl.png",
+        "type": "file",
+        "md5": "458ca6995bf9b0fc564da84f77f3ea4e"
+    },
+    {
+        "path": "/media/posts/3/responsive/customAlert-lg.png",
+        "type": "file",
+        "md5": "7c2670a21a6eb38c2dcd9a531071cee7"
+    },
+    {
+        "path": "/media/posts/3/responsive/customAlert-md.png",
+        "type": "file",
+        "md5": "1f88b9f4314cf81db617103782ebef26"
+    },
+    {
+        "path": "/media/posts/3/responsive/customAlert-sm.png",
+        "type": "file",
+        "md5": "29ff04ce6a65450ea843ea476a8d92e5"
+    },
+    {
+        "path": "/media/posts/3/responsive/customAlert-xl.png",
+        "type": "file",
+        "md5": "dacadec2b10a40587683660029c49c3d"
+    },
+    {
+        "path": "/media/posts/3/responsive/customAlert-xs.png",
+        "type": "file",
+        "md5": "de7342310314a0958142fa8d67761515"
+    },
+    {
+        "path": "/media/posts/3/responsive/custommetric-2xl.png",
+        "type": "file",
+        "md5": "7b9ddf1ad64ffaa3cf85fe8a8464b223"
+    },
+    {
+        "path": "/media/posts/3/responsive/custommetric-lg.png",
+        "type": "file",
+        "md5": "f611eaf2a18a25d47448e00890981cb1"
+    },
+    {
+        "path": "/media/posts/3/responsive/custommetric-md.png",
+        "type": "file",
+        "md5": "61266a8003dde7fee523b4dfe53c192a"
+    },
+    {
+        "path": "/media/posts/3/responsive/custommetric-sm.png",
+        "type": "file",
+        "md5": "5cf9e997d1e9e11a7fb01c741198e212"
+    },
+    {
+        "path": "/media/posts/3/responsive/custommetric-xl.png",
+        "type": "file",
+        "md5": "f9e4378eb12df4eb5fa2003aff545598"
+    },
+    {
+        "path": "/media/posts/3/responsive/custommetric-xs.png",
+        "type": "file",
+        "md5": "c6ce3f7e864a755a4d0a87488036c9cf"
+    },
+    {
+        "path": "/media/posts/3/responsive/grafana-2xl.png",
+        "type": "file",
+        "md5": "bb5c25a05545073b86d9da0def2a66b7"
+    },
+    {
+        "path": "/media/posts/3/responsive/grafana-lg.png",
+        "type": "file",
+        "md5": "b79f78185f463cb20a6390a48397ef48"
+    },
+    {
+        "path": "/media/posts/3/responsive/grafana-md.png",
+        "type": "file",
+        "md5": "d2bad49c410ff5d5d3c797c45afdf175"
+    },
+    {
+        "path": "/media/posts/3/responsive/grafana-sm.png",
+        "type": "file",
+        "md5": "cfc38faebd227f69e8c8eb7244117ce2"
+    },
+    {
+        "path": "/media/posts/3/responsive/grafana-xl.png",
+        "type": "file",
+        "md5": "fba1416ea09b02d72da7d30d692d2ba0"
+    },
+    {
+        "path": "/media/posts/3/responsive/grafana-xs.png",
+        "type": "file",
+        "md5": "7872f6f0268d37eedae698171db4f729"
+    },
+    {
+        "path": "/media/posts/3/responsive/obserarchitecture-2-2xl.png",
+        "type": "file",
+        "md5": "7d9fb45d427a3c6bfee35ef84a49914e"
+    },
+    {
+        "path": "/media/posts/3/responsive/obserarchitecture-2-lg.png",
+        "type": "file",
+        "md5": "7d9fb45d427a3c6bfee35ef84a49914e"
+    },
+    {
+        "path": "/media/posts/3/responsive/obserarchitecture-2-md.png",
+        "type": "file",
+        "md5": "7d9fb45d427a3c6bfee35ef84a49914e"
+    },
+    {
+        "path": "/media/posts/3/responsive/obserarchitecture-2-sm.png",
+        "type": "file",
+        "md5": "7d9fb45d427a3c6bfee35ef84a49914e"
+    },
+    {
+        "path": "/media/posts/3/responsive/obserarchitecture-2-xl.png",
+        "type": "file",
+        "md5": "7d9fb45d427a3c6bfee35ef84a49914e"
+    },
+    {
+        "path": "/media/posts/3/responsive/obserarchitecture-2-xs.png",
+        "type": "file",
+        "md5": "36a37cda6b1e7cbbee7f8472be461ce8"
+    },
+    {
+        "path": "media/website",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/media/website/2023-12-19_17-40.png",
+        "type": "file",
+        "md5": "2331c08f4d65cbe799ae5201ed078f7c"
+    },
+    {
+        "path": "media/website/responsive",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/media/website/responsive/2023-12-19_17-40-2xl.png",
+        "type": "file",
+        "md5": "054697f3736ee4000a8b02ea24949b78"
+    },
+    {
+        "path": "/media/website/responsive/2023-12-19_17-40-lg.png",
+        "type": "file",
+        "md5": "054697f3736ee4000a8b02ea24949b78"
+    },
+    {
+        "path": "/media/website/responsive/2023-12-19_17-40-md.png",
+        "type": "file",
+        "md5": "054697f3736ee4000a8b02ea24949b78"
+    },
+    {
+        "path": "/media/website/responsive/2023-12-19_17-40-sm.png",
+        "type": "file",
+        "md5": "054697f3736ee4000a8b02ea24949b78"
+    },
+    {
+        "path": "/media/website/responsive/2023-12-19_17-40-xl.png",
+        "type": "file",
+        "md5": "054697f3736ee4000a8b02ea24949b78"
+    },
+    {
+        "path": "/media/website/responsive/2023-12-19_17-40-xs.png",
+        "type": "file",
+        "md5": "054697f3736ee4000a8b02ea24949b78"
+    },
+    {
+        "path": "primer-post.html",
+        "type": "file",
+        "md5": "4f33406daa4d2f1c30637b63c9a61546"
+    },
+    {
+        "path": "robots.txt",
+        "type": "file",
+        "md5": "d4eb4ccfe2041b7fd385ab0fe82abc83"
+    },
+    {
+        "path": "search.html",
+        "type": "file",
+        "md5": "c6043a397ae323fa7b2a49d300e54930"
+    },
+    {
+        "path": "sitemap.xml",
+        "type": "file",
+        "md5": "adfff22907bf0f5ff360ba897acf9969"
+    },
+    {
+        "path": "sitemap.xsl",
+        "type": "file",
+        "md5": "51a7bcec43fa1ef0366100d5c2edbe75"
+    },
+    {
+        "path": "sobre-mi.html",
+        "type": "file",
+        "md5": "5ba9e096e6c155e86f682b93ff97024f"
+    },
+    {
+        "path": "tags",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "tags/acm",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/tags/acm/index.html",
+        "type": "file",
+        "md5": "09c3a642a5dc22db74adb67d5dfb3889"
+    },
+    {
+        "path": "tags/architecture",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/tags/architecture/index.html",
+        "type": "file",
+        "md5": "9142adae70e8150175538896d5958e37"
+    },
+    {
+        "path": "tags/arquitectura",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/tags/arquitectura/index.html",
+        "type": "file",
+        "md5": "92da637053e79433eff843030f38e808"
+    },
+    {
+        "path": "tags/azure",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/tags/azure/index.html",
+        "type": "file",
+        "md5": "28c13240c24e9d1b7e15afa23eb9fee2"
+    },
+    {
+        "path": "/tags/index.html",
+        "type": "file",
+        "md5": "dffa6310df5712515c0061b198e50907"
+    },
+    {
+        "path": "tags/observabilidad",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/tags/observabilidad/index.html",
+        "type": "file",
+        "md5": "36f1bbdb0d8c98d98248ac396348d3dd"
+    },
+    {
+        "path": "tags/openshift",
+        "type": "directory",
+        "md5": false
+    },
+    {
+        "path": "/tags/openshift/index.html",
+        "type": "file",
+        "md5": "41f097084118cdc200bde64a527088d1"
+    },
+    {
+        "path": "utilizando-el-operador-cert-manager-con-vault-de-hashi-corp.html",
+        "type": "file",
+        "md5": "623621bdb54361156c87c784bc6203c4"
+    }
+]

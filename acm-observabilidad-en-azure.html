@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ACM: Observabilidad en Azure - manriquegarcia.com</title><meta name="description" content="Con el módulo de observabilidad de ACM es posible tener una mayor visibilidad de los clusters lo que puede ayudar a mejorar el coste y prevenir eventos inespe rados. Por defecto el módulo de observabilidad se intala con el operador de ACM pero no está&hellip;"><meta name="generator" content="Publii Open-Source CMS for Static Site"><link rel="canonical" href="https://manriquegarcia.com/acm-observabilidad-en-azure.html"><link rel="stylesheet" href="https://manriquegarcia.com/assets/css/style.css?v=db8649ed47c6ff1626cbe40d1e0db2db"><script type="application/ld+json">{"@context":"http://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://manriquegarcia.com/acm-observabilidad-en-azure.html"},"headline":"ACM: Observabilidad en Azure","datePublished":"2024-09-21T20:13","dateModified":"2024-09-21T20:22","image":{"@type":"ImageObject","url":"https://manriquegarcia.com/media/website/2023-12-19_17-40.png","height":743,"width":517},"description":"Con el módulo de observabilidad de ACM es posible tener una mayor visibilidad de los clusters lo que puede ayudar a mejorar el coste y prevenir eventos inespe rados. Por defecto el módulo de observabilidad se intala con el operador de ACM pero no está&hellip;","author":{"@type":"Person","name":"Manrique García","url":"https://manriquegarcia.com/authors/manrique-garcia/"},"publisher":{"@type":"Organization","name":"Manrique García","logo":{"@type":"ImageObject","url":"https://manriquegarcia.com/media/website/2023-12-19_17-40.png","height":743,"width":517}}}</script><noscript><style>img[loading] {
+                    opacity: 1;
+                }</style></noscript></head><body class="post-template"><header class="top js-header"><a class="logo" href="https://manriquegarcia.com/"><img src="https://manriquegarcia.com/media/website/2023-12-19_17-40.png" alt="manriquegarcia.com" width="517" height="743"></a><div class="search"><div class="search__overlay js-search-overlay"><div class="wrapper search__overlay-inner"></div></div><button class="search__btn btn--icon js-search-btn" aria-label="Search"><svg height="18" width="18" role="presentation" focusable="false"><use xlink:href="https://manriquegarcia.com/assets/svg/svg-map.svg#search"/></svg></button></div></header><main class="post"><article class="content"><div class="hero hero--noimage"><header class="hero__content"><div class="wrapper"><h1>ACM: Observabilidad en Azure</h1><div class="feed__meta content__meta"><a href="https://manriquegarcia.com/authors/manrique-garcia/" class="feed__author">Manrique García</a> <time datetime="2024-09-21T20:13" class="feed__date">21 septiembre 2024</time></div></div></header></div><div class="entry-wrapper content__entry"><p>Con el módulo de observabilidad de ACM es posible tener una mayor visibilidad de los clusters lo que puede ayudar a mejorar el coste y prevenir eventos inespe rados.</p><p>Por defecto el módulo de observabilidad se intala con el operador de ACM pero no está habilitado.</p><p>Cuando se habilita <code>observability-endpoint-operator</code> se despliega un <code>observability-endpoint-operator</code> automáticamente en cada uno de los clusters crea dos o importados en ACM.</p><p>Este controladore recoge los datos desde Red Hat Openshift Platform Prometheus y los envía al hub cluster de ACM. Sí el hub cluster está importado como <code>loca l-cluster</code> también recoge las métricas de este cluster.</p><p>El servicio despliega una instancia de Prometheus Alertmanager que habilita el envío de alertas a diferentes aplicaciones. También incluye una instancia de gra fan para habilitar la visualización de dashboards.</p><p>Habilitar la observabilidad requiere que haya definida una <code>storage class</code> en el recurso <code>MultiClusterObservability</code>. Si no se especifica ninguna utliz ará la <code>storage class</code> que esté definidad por defecto. Cada réplica de <code>alertmanager</code>, <code>thanos-compactor</code>, <code>thanos-ruler</code>, <code>thanos-receive-default</code> and <code>thanos-store-shard</code> tiene su propio PV</p><h2 id="arquitectura-del-módulo-de-observabilidad">Arquitectura del módulo de observabilidad</h2><figure class="post__image"><img loading="lazy" src="https://manriquegarcia.com/media/posts/3/obserarchitecture-2.png" alt="Image description" width="747" height="392" sizes="(max-width: 1920px) 100vw, 1920px" srcset="https://manriquegarcia.com/media/posts/3/responsive/obserarchitecture-2-xs.png 640w, https://manriquegarcia.com/media/posts/3/responsive/obserarchitecture-2-sm.png 768w, https://manriquegarcia.com/media/posts/3/responsive/obserarchitecture-2-md.png 1024w, https://manriquegarcia.com/media/posts/3/responsive/obserarchitecture-2-lg.png 1366w, https://manriquegarcia.com/media/posts/3/responsive/obserarchitecture-2-xl.png 1600w, https://manriquegarcia.com/media/posts/3/responsive/obserarchitecture-2-2xl.png 1920w"></figure><h2 id="crear-el-object-storage">CREAR EL OBJECT STORAGE</h2><p><strong>NOTE</strong>: Si se utiliza AzureIf you use Azure as an object storage for a Red Hat OpenShift Container Platform cluster, the storage account associated with the cluster is not supported. You must create a new storage account.</p><p>necesitamos crear un object storage para almacenar los datos, en este caso crearemos una storage account en azure</p><p>Ejemplo</p><pre><code class="language-bash">az storage account create --name mystorageaccount --resource-group MyResourceGroup --location westus --sku Standard_LRS
+</code></pre><p>El acceso público a todos los blobs o contenedores de la cuenta de almacenamiento se deshabilitará por defecto en el futuro, lo que significa que el valor por defecto de –allow-blob-public-access seguirá siendo null pero será equivalente a false.</p><pre><code class="language-bash">{
+  &quot;accessTier&quot;: &quot;Hot&quot;,
+  &quot;allowBlobPublicAccess&quot;: false,
+  &quot;allowCrossTenantReplication&quot;: null,
+  &quot;allowSharedKeyAccess&quot;: null,
+  &quot;allowedCopyScope&quot;: null,
+  &quot;azureFilesIdentityBasedAuthentication&quot;: null,
+  &quot;blobRestoreStatus&quot;: null,
+  &quot;creationTime&quot;: &quot;2023-11-22T10:38:10.675163+00:00&quot;,
+  &quot;customDomain&quot;: null,
+  &quot;defaultToOAuthAuthentication&quot;: null,
+  &quot;dnsEndpointType&quot;: null,
+  &quot;enableHttpsTrafficOnly&quot;: true,
+.......
+  &quot;type&quot;: &quot;Microsoft.Storage/storageAccounts&quot;
+}
+</code></pre><p>Azure genera por defecto dos keys para la storage account, debemos obtener una de ellas puesto que la necesitaremos más adelante.</p><pre><code class="language-bash">$ az storage account keys list --account-name testacmobservability
+</code></pre><pre><code class="language-json">[
+  {
+    &quot;creationTime&quot;: &quot;2023-11-22T10:38:10.753293+00:00&quot;,
+    &quot;keyName&quot;: &quot;key1&quot;,
+    &quot;permissions&quot;: &quot;FULL&quot;,
+    &quot;value&quot;: &quot;xxxxxxxxxxxxxxxxxxxx&quot;
+  },
+  {
+    &quot;creationTime&quot;: &quot;2023-11-22T10:38:10.753293+00:00&quot;,
+    &quot;keyName&quot;: &quot;key2&quot;,
+    &quot;permissions&quot;: &quot;FULL&quot;,
+    &quot;value&quot;: &quot;xxxxxxxxxxxxxxxxxxxxx&quot;
+  }
+]
+</code></pre><p>Creamos un blob en la storage account</p><pre><code class="language-json">$ az storage container create --name acmobservabiltiy --account-name testacmobservability --account-key &quot;xxxxxxxx&quot;
+
+{
+  &quot;created&quot;: true
+}
+</code></pre><h2 id="habilitar-la-observabilidad">HABILITAR LA OBSERVABILIDAD</h2><p>1 . Creamos el namespace</p><pre><code class="language-bash">$ oc create namespace open-cluster-management-observability
+namespace/open-cluster-management-observability created
+</code></pre><p>2 . Necesitamos nuestro pull-secret para poder descargar las imágenes para los pods, revisamos si lo tenemos en el namespace del operador de ACM</p><pre><code class="language-bash">$ oc get multiclusterhub-operator-pull-secret -n open-cluster-management
+error: the server doesn&#39;t have a resource type &quot;multiclusterhub-operator-pull-secret&quot;
+</code></pre><p>Si no es así lo debemos tener en el namespace de openshift-config</p><pre><code class="language-bash">$ oc get secret pull-secret -n openshift-config
+NAME          TYPE                             DATA   AGE
+pull-secret   kubernetes.io/dockerconfigjson   1      6d17h
+</code></pre><p>Creamos la variable DOCKER_CONFIG_JSON con el valor de nuestro pull secret</p><pre><code class="language-bash">$ DOCKER_CONFIG_JSON=`oc extract secret/pull-secret -n openshift-config --to=-`
+# .dockerconfigjson
+</code></pre><p>Creamos un secret en el namespace donde vamos a habilitar el módulo de observabilidad con el pull-secret</p><pre><code class="language-bash">$ oc create secret generic multiclusterhub-operator-pull-secret \
+    -n open-cluster-management-observability \
+    --from-literal=.dockerconfigjson=&quot;$DOCKER_CONFIG_JSON&quot; \
+    --type=kubernetes.io/dockerconfigjson
+secret/multiclusterhub-operator-pull-secret created
+</code></pre><p>3 . Creamos un secret para el object storage de nuestro cloud provider , en este caso Azure, así que debemos crear el siguiente yaml</p><pre><code class="language-yaml">apiVersion: v1
+kind: Secret
+metadata:
+  name: thanos-object-storage
+  namespace: open-cluster-management-observability
+type: Opaque
+stringData:
+  thanos.yaml: |
+    type: AZURE
+    config:
+      storage_account: YOUR_STORAGE_ACCT
+      storage_account_key: YOUR_STORAGE_KEY
+      container: YOUR_CONTAINER
+      endpoint: blob.core.windows.net 1
+      max_retries: 0
+</code></pre><p>Creamos el objeto</p><pre><code class="language-bash">oc create -f thanos_object_storage_AZURE.yaml 
+secret/thanos-object-storage created
+</code></pre><p>4 . Crear el custom resource de <code>MultiClusterObservability</code></p><p>Debemos crear el siguiente archivo yaml</p><pre><code class="language-yaml">apiVersion: observability.open-cluster-management.io/v1beta2
+kind: MultiClusterObservability
+metadata:
+  name: observability
+spec:
+  observabilityAddonSpec: {}
+  storageConfig:
+    metricObjectStorage:
+      name: thanos-object-storage
+      key: thanos.yaml
+</code></pre><p>Esperamos a que se creen todos los pods necesarios para la observability. Se deberán desplegar los siguientes deployments y statefulsets</p><pre><code class="language-bash">observability-thanos-query (deployment)
+observability-thanos-compact (statefulset)
+observability-thanos-receive-default  (statefulset)
+observability-thanos-rule   (statefulset)
+observability-thanos-store-shard-x  (statefulsets)
+</code></pre><pre><code class="language-bash">$ oc get pods
+NAME                                                      READY   STATUS    RESTARTS      AGE
+observability-alertmanager-0                              3/3     Running   0             2m10s
+observability-alertmanager-1                              3/3     Running   0             75s
+observability-alertmanager-2                              3/3     Running   0             43s
+observability-grafana-756fc97b46-8tbbw                    3/3     Running   0             2m11s
+observability-grafana-756fc97b46-fdzjl                    3/3     Running   0             2m11s
+observability-observatorium-api-64b8d69b54-7gfjl          1/1     Running   0             104s
+observability-observatorium-api-64b8d69b54-v8vhj          1/1     Running   0             104s
+observability-observatorium-operator-7dc58bd6fb-rqt2p     1/1     Running   0             2m11s
+observability-rbac-query-proxy-5fd67d46d5-5hdqk           2/2     Running   0             2m9s
+observability-rbac-query-proxy-5fd67d46d5-85h2f           2/2     Running   0             2m9s
+observability-thanos-compact-0                            1/1     Running   0             104s
+observability-thanos-query-957ff9578-4szvc                1/1     Running   0             104s
+observability-thanos-query-957ff9578-8xwzt                1/1     Running   0             104s
+observability-thanos-query-frontend-6fdcb7979-p5r42       1/1     Running   0             104s
+observability-thanos-query-frontend-6fdcb7979-pwrcs       1/1     Running   0             104s
+observability-thanos-query-frontend-memcached-0           2/2     Running   0             104s
+observability-thanos-query-frontend-memcached-1           2/2     Running   0             74s
+observability-thanos-query-frontend-memcached-2           2/2     Running   0             72s
+observability-thanos-receive-controller-7569bc845-g5cc4   1/1     Running   0             104s
+observability-thanos-receive-default-0                    1/1     Running   0             104s
+observability-thanos-receive-default-1                    1/1     Running   0             66s
+observability-thanos-receive-default-2                    1/1     Running   0             41s
+observability-thanos-rule-0                               2/2     Running   0             104s
+observability-thanos-rule-1                               2/2     Running   0             58s
+observability-thanos-rule-2                               2/2     Running   0             28s
+observability-thanos-store-memcached-0                    2/2     Running   0             104s
+observability-thanos-store-memcached-1                    2/2     Running   0             80s
+observability-thanos-store-memcached-2                    2/2     Running   0             60s
+observability-thanos-store-shard-0-0                      1/1     Running   0             104s
+observability-thanos-store-shard-1-0                      1/1     Running   0             104s
+observability-thanos-store-shard-2-0                      1/1     Running   2 (83s ago)   104s
+</code></pre><p>Revisamos las rutas para comprobar que tenemos la de grafana y podemos acceder a ella</p><pre><code class="language-bash">$ oc get routes
+NAME                HOST/PORT                                                                                             PATH      SERVICES                   
+       PORT          TERMINATION          WILDCARD
+........
+grafana             grafana-open-cluster-management-observability.apps.test412.b7lq2.azure.redhatworkshops.io                       grafana                    
+       oauth-proxy   reencrypt/Redirect   None
+.......
+</code></pre><p>Accediendo a la url de grafana se puede ver una visión general de ACM</p><figure class="post__image"><img src="https://manriquegarcia.com/media/posts/3/grafana.png" alt="Image description" width="1898" height="774" sizes="(max-width: 1920px) 100vw, 1920px" srcset="https://manriquegarcia.com/media/posts/3/responsive/grafana-xs.png 640w, https://manriquegarcia.com/media/posts/3/responsive/grafana-sm.png 768w, https://manriquegarcia.com/media/posts/3/responsive/grafana-md.png 1024w, https://manriquegarcia.com/media/posts/3/responsive/grafana-lg.png 1366w, https://manriquegarcia.com/media/posts/3/responsive/grafana-xl.png 1600w, https://manriquegarcia.com/media/posts/3/responsive/grafana-2xl.png 1920w"></figure><p>En el dashboard principal se pueden ver tres grupos de dashboards</p><figure class="post__image"><img loading="lazy" src="https://manriquegarcia.com/media/posts/3/GrafanaGeneral.png" alt="Image description" width="1397" height="285" sizes="(max-width: 1920px) 100vw, 1920px" srcset="https://manriquegarcia.com/media/posts/3/responsive/GrafanaGeneral-xs.png 640w, https://manriquegarcia.com/media/posts/3/responsive/GrafanaGeneral-sm.png 768w, https://manriquegarcia.com/media/posts/3/responsive/GrafanaGeneral-md.png 1024w, https://manriquegarcia.com/media/posts/3/responsive/GrafanaGeneral-lg.png 1366w, https://manriquegarcia.com/media/posts/3/responsive/GrafanaGeneral-xl.png 1600w, https://manriquegarcia.com/media/posts/3/responsive/GrafanaGeneral-2xl.png 1920w"></figure><ul><li>Alerts –&gt; con los dashboards de las alertas de los clusers</li><li>OCP 3.11 –&gt; para los clusters de 3.11</li><li>General –&gt; con todos los dashboards de ACM, recursos de Kubernetes y de los clusters</li></ul><h2 id="crear-reglas-de-prometheus-personalizadas">CREAR REGLAS DE PROMETHEUS PERSONALIZADAS</h2><p>Esto nos permite crear <a href="https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/">recording rules de prometheus</a> y [Alerting rules](https:// prometheus.io/docs/prometheus/latest/configuration/alerting_rules/).</p><p><em><strong>Nota</strong></em>: hay que tener en cuenta que si modificamos las customs rules se van a reiniciar los pods de observabilidad.</p><p>Para crear una custom rule debemos crear un ConfigMap llamado <code>thanos-ruler-custome-rules</code> en el namespace <code>open-cluster-management-observability</code>. La key se tiene que llamar <code>custom_rules.yaml</code> y se pueden crear varias rules en la configuración.</p><p>Creamos el archivo <code>thanos-ruler-custom-rules.yaml</code></p><pre><code class="language-yaml">apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: thanos-ruler-custom-rules
+  namespace: open-cluster-management-observability
+data:
+  custom_rules.yaml: |
+    groups:
+      - name: cluster-health
+        rules:
+        - alert: ClusterCPUHealth-jb
+          annotations:
+            summary: Notify when CPU utilization on a cluster is greater than the defined utilization limit
+            description: &quot;The cluster has a high CPU usage: {{ $value }} core for {{ $labels.cluster }} {{ $labels.clusterID }}.&quot;
+          expr: |
+            max(cluster:cpu_usage_cores:sum) by (clusterID, cluster, prometheus) &gt; 0
+          for: 5s
+          labels:
+            cluster: &quot;{{ $labels.cluster }}&quot;
+            prometheus: &quot;{{ $labels.prometheus }}&quot;
+            severity: critical
+</code></pre><p>Aplicamos el configmap</p><pre><code class="language-bash">$ oc create -f thanos-ruler-custom-rules.yaml 
+configmap/thanos-ruler-custom-rules created
+</code></pre><p>Esperamsos a que los opds se reinicien. Se puede ver la alerta en grafana en el dashboard de Alerts</p><figure class="post__image"><img loading="lazy" src="https://manriquegarcia.com/media/posts/3/customAlert.png" alt="Image description" width="1829" height="277" sizes="(max-width: 1920px) 100vw, 1920px" srcset="https://manriquegarcia.com/media/posts/3/responsive/customAlert-xs.png 640w, https://manriquegarcia.com/media/posts/3/responsive/customAlert-sm.png 768w, https://manriquegarcia.com/media/posts/3/responsive/customAlert-md.png 1024w, https://manriquegarcia.com/media/posts/3/responsive/customAlert-lg.png 1366w, https://manriquegarcia.com/media/posts/3/responsive/customAlert-xl.png 1600w, https://manriquegarcia.com/media/posts/3/responsive/customAlert-2xl.png 1920w"></figure><p>Se puede crear también una <code>recording rule</code> en el mismo <code>configmap</code> para ello se añade los siguiente al yaml</p><pre><code class="language-yaml">groups:
+      - name: container-memory
+        recording_rules:
+        - record: pod:container_memory_cache:sum
+          expr: sum(container_memory_cache{pod!=&quot;&quot;}) BY (pod, container)
+</code></pre><p><em><strong>NOTA</strong></em>: En esto caso no se reiniciarán los pods. Esto se debe a que después de la aplicación de la primera regla se crea un sidecar que hace reload de las reglas cada vez que hay una modificación.</p><h2 id="crear-métricas-personalizadas">CREAR MÉTRICAS PERSONALIZADAS</h2><p>Se pueden añadir métricas personalizadas para recogerlas de los clusters.</p><p>Antes de añadir una metrica personalizada hay que validar que el <code>mco observability</code> está habilitado</p><pre><code class="language-bash">$oc get mco observability 
+NAME            AGE
+observability   3h12m
+</code></pre><p>Para poder hacer uso de métricas personalizadas se debe crear el recurso <code>observability-metrics-customa-allowlist</code>, para ello creaamos el siguiente config map</p><pre><code class="language-yaml">kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: observability-metrics-custom-allowlist
+data:
+  metrics_list.yaml: |
+    names:
+      - node_memory_MemTotal_bytes
+    rules:
+    - record: apiserver_request_duration_seconds:histogram_quantile_90
+      expr: histogram_quantile(0.90,sum(rate(apiserver_request_duration_seconds_bucket{job=\&quot;apiserver\&quot;,
+        verb!=\&quot;WATCH\&quot;}[5m])) by (verb,le))
+</code></pre><p>Creamos el configmap</p><pre><code class="language-bash">&gt;oc create -f observability-metrics-custom-allowlist.yaml 
+configmap/observability-metrics-custom-allowlist created
+</code></pre><p>Estas métricas son accesibles desde el panel de <strong>Explore</strong> de Grafana</p><figure class="post__image"><img loading="lazy" src="https://manriquegarcia.com/media/posts/3/custommetric.png" alt="Image description" width="1897" height="449" sizes="(max-width: 1920px) 100vw, 1920px" srcset="https://manriquegarcia.com/media/posts/3/responsive/custommetric-xs.png 640w, https://manriquegarcia.com/media/posts/3/responsive/custommetric-sm.png 768w, https://manriquegarcia.com/media/posts/3/responsive/custommetric-md.png 1024w, https://manriquegarcia.com/media/posts/3/responsive/custommetric-lg.png 1366w, https://manriquegarcia.com/media/posts/3/responsive/custommetric-xl.png 1600w, https://manriquegarcia.com/media/posts/3/responsive/custommetric-2xl.png 1920w"></figure><h2 id="metricas-personalizadas-para-proyectos-de-usuario">METRICAS PERSONALIZADAS PARA PROYECTOS DE USUARIO</h2><p>Para poder tener custom metrics de los proyectos, primero se ha de habilitar la monitorización de user-defined, para ello se tiene que editar el configmap <code>c luser-monitoring-config</code> y cambiar <code>enabUserWorkload</code> a true</p><pre><code class="language-bash">$ oc -n openshift-monitoring edit configmap cluster-monitoring-config
+
+apiVersion: v1
+data:
+  config.yaml: |
+    alertmanagerMain: null
+    enableUserWorkload: true
+    grafana: null
+    http: null
+    k8sPrometheusAdapter: null
+............
+</code></pre><p>Esto provocará el reinicio de los pods de <code>thanos-querier</code></p><pre><code class="language-bash">$ oc get pods -n openshift-monitoring
+NAME                                                     READY   STATUS    RESTARTS        AGE
+.............
+thanos-querier-75dc4c789-d5dkx                           6/6     Running   0               43s
+thanos-querier-75dc4c789-t5ffj                           6/6     Running   0               43s
+</code></pre><p>Se crea un nuevo proyecto para la aplicación de la que se obtendrán las métricas personalizadas</p><pre><code class="language-bash">$ oc new-project test
+Now using project &quot;test&quot; on server &quot;&lt;https://api.test412.b7lq2.azure.redhatworkshops.io:6443&gt;&quot;.
+</code></pre><p>Desde un template se realiza el despliegue de una aplicación</p><pre><code class="language-bash">$ oc new-app  --template=httpd-example
+</code></pre><p>Se necesita un <code>configmap</code> para recoger las métricas. Se crea un archivo yaml con la siguiente configuración</p><pre><code class="language-yaml">kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: observability-metrics-custom-allowlist
+  namespace: test
+data:
+  uwl_metrics_list.yaml: |
+    names:
+      - sample_metrics
+</code></pre><h2 id="crear-paneles-de-grafana-personalizados">CREAR PANELES DE GRAFANA PERSONALIZADOS</h2><p>Es preciso desplegar una instancia de grafana-dev para poder crear paneles personalizados. Esta opción no viene habilitada por defecto debido a que consume rec ursos.</p><p>Para crear la instancia de grafana-dev es preciso clonar el repositorio de grafana donde tendremos varios scripts que nos ayudarán a la creación de los paneles customizados.</p><pre><code class="language-bash">$ git clone &lt;https://github.com/stolostron/multicluster-observability-operator.git&gt;
+</code></pre><p>Dentro de la carpeta tools tenemos los scripts necesarios. El script a ejecutar para crear la instancia es el de <code>setup-grafana-dev-config</code></p><pre><code class="language-bash">$ cd multicluster-observability-operator/tools
+$ ./setup-grafana-dev-config.sh
+secret/grafana-dev-config created
+deployment.apps/grafana-dev created
+service/grafana-dev created
+serviceaccount/grafana-dev created
+clusterrolebinding.rbac.authorization.k8s.io/open-cluster-management:grafana-crb-dev created
+route.route.openshift.io/grafana-dev created
+persistentvolumeclaim/grafana-dev created
+oauthclient.oauth.openshift.io/grafana-proxy-client-dev created
+deployment.apps/grafana-dev patched
+service/grafana-dev patched
+route.route.openshift.io/grafana-dev patched
+oauthclient.oauth.openshift.io/grafana-proxy-client-dev patched
+clusterrolebinding.rbac.authorization.k8s.io/open-cluster-management:grafana-crb-dev patched
+</code></pre><p>Ahora es preciso hacer un switch de usuarios para que el admin de grafana sea el kubeadmin</p><pre><code class="language-bash">$ ./switch-to-grafana-admin.sh kube:admin
+User &lt;kube:admin&gt; switched to be grafana admin
+</code></pre><p>Después de esto ya se pueden crear los dashboards</p><h3 id="crear-dashboards-desde-la-consola-de-grafana">Crear dashboards desde la consola de grafana</h3><ul><li>En la consola de Grafana, crea un panel de control seleccionando el icono Crear del panel de navegación. Selecciona Cuadro de mando y, a continuación, haz cl ic en Añadir nuevo panel.</li><li>En la vista Nuevo panel/editar panel, ve a la pestaña Consulta.</li><li>Configura tu consulta seleccionando Observatorium en el selector de fuente de datos e introduce una consulta PromQL.</li><li>En la cabecera del panel de Grafana, haz clic en el icono Guardar que se encuentra en la cabecera del panel.</li><li>Añade un nombre descriptivo y haz clic en Guardar.</li></ul><h3 id="crear-dashboards-desde-un-configmap">Crear dashboards desde un configmap</h3><p>Para crear un dashboard desde un configmap se debe crear un archivo como el siguiente</p><pre><code class="language-yaml">kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: my-custom-dashboard
+  namespace: open-cluster-management-observability
+  labels:
+    grafana-custom-dashboard: &quot;true&quot;
+data:
+ my-custom-dashboard.json: |-
+      {
+        &quot;annotations&quot;: {
+          &quot;list&quot;: [
+            {
+              &quot;builtIn&quot;: 1,
+              &quot;datasource&quot;: &quot;-- Grafana --&quot;,
+              &quot;enable&quot;: true,
+              &quot;hide&quot;: true,
+              &quot;iconColor&quot;: &quot;rgba(0, 211, 255, 1)&quot;,
+              &quot;name&quot;: &quot;Mi Dashboard&quot;,
+              &quot;target&quot;: {
+                &quot;limit&quot;: 100,
+                &quot;matchAny&quot;: false,
+                &quot;tags&quot;: [],
+                &quot;type&quot;: &quot;dashboard&quot;
+              },
+              &quot;type&quot;: &quot;dashboard&quot;
+            }
+</code></pre><p>Donde el data lleva el json de nuestro dashboard. En la consola de grafana se podrá ver un nuevo grupo de dashboards llamado custom donde ver los dashboards personalizados.</p><h2 id="references">REFERENCES</h2><ul><li>ACM observability docs &lt;<a href="https://access.redhat.com/documentation/en-us/red_hat_advanced_cluster_management_for_kubernetes/2.8/html/observability/observing-env">https://access.redhat.com/documentation/en-us/red_hat_advanced_cluster_management_for_kubernetes/2.8/html/observability/observing-env</a> ironments-intro#creating-custom-rules&gt;</li><li>az storage account - <a href="https://learn.microsoft.com/en-us/cli/azure/storage/account?view=azure-cli-latest">https://learn.microsoft.com/en-us/cli/azure/storage/account?view=azure-cli-latest</a></li><li>Prometheus alerting rules <a href="https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/">https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/</a></li><li>Promethes recording rules <a href="https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/">https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/</a></li></ul></div><footer class="content__footer"><div class="entry-wrapper"><p class="content__updated">This article was updated on 21 septiembre 2024</p><div class="content__actions"><ul class="content__tag"><li><a href="https://manriquegarcia.com/tags/acm/">acm</a></li><li><a href="https://manriquegarcia.com/tags/architecture/">architecture</a></li><li><a href="https://manriquegarcia.com/tags/arquitectura/">arquitectura</a></li><li><a href="https://manriquegarcia.com/tags/azure/">azure</a></li><li><a href="https://manriquegarcia.com/tags/observabilidad/">observabilidad</a></li><li><a href="https://manriquegarcia.com/tags/openshift/">openshift</a></li></ul><div class="content__share"><button class="btn--icon content__share-button js-content__share-button"><svg width="20" height="20" aria-hidden="true"><use xlink:href="https://manriquegarcia.com/assets/svg/svg-map.svg#share"></use></svg> <span>Share It</span></button><div class="content__share-popup js-content__share-popup"><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmanriquegarcia.com%2Facm-observabilidad-en-azure.html" class="js-share facebook" rel="nofollow noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use xlink:href="https://manriquegarcia.com/assets/svg/svg-map.svg#facebook"/></svg> <span>Facebook</span> </a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmanriquegarcia.com%2Facm-observabilidad-en-azure.html&amp;via=manriquegarcia.com&amp;text=ACM%3A%20Observabilidad%20en%20Azure" class="js-share twitter" rel="nofollow noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use xlink:href="https://manriquegarcia.com/assets/svg/svg-map.svg#twitter"/></svg> <span>Twitter</span> </a><a href="https://pinterest.com/pin/create/button/?url=https%3A%2F%2Fmanriquegarcia.com%2Facm-observabilidad-en-azure.html&amp;media=undefined&amp;description=ACM%3A%20Observabilidad%20en%20Azure" class="js-share pinterest" rel="nofollow noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use xlink:href="https://manriquegarcia.com/assets/svg/svg-map.svg#pinterest"/></svg> <span>Pinterest</span> </a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmanriquegarcia.com%2Facm-observabilidad-en-azure.html" class="js-share linkedin" rel="nofollow noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use xlink:href="https://manriquegarcia.com/assets/svg/svg-map.svg#linkedin"/></svg> <span>LinkedIn</span></a></div></div></div><div class="content__bio bio"><div><h3 class="h4 bio__name"><a href="https://manriquegarcia.com/authors/manrique-garcia/" rel="author">Manrique García</a></h3></div></div></div><nav class="content__nav"><div class="wrapper"><div class="content__nav-inner"><div class="content__nav-next"><a href="https://manriquegarcia.com/utilizando-el-operador-cert-manager-con-vault-de-hashi-corp.html" class="content__nav-link" rel="next"><div><span>Next</span> Utilizando el operador cert-manager con Vault de Hashi Corp</div></a></div></div></div></nav></footer></article></main><footer class="footer footer--glued"><div class="wrapper"><div class="footer__copyright"><p>Powered by Publii</p></div><button onclick="backToTopFunction()" id="backToTop" class="footer__bttop" aria-label="Back to top" title="Back to top"><svg width="20" height="20"><use xlink:href="https://manriquegarcia.com/assets/svg/svg-map.svg#toparrow"/></svg></button></div></footer><script defer="defer" src="https://manriquegarcia.com/assets/js/scripts.min.js?v=ffcbea6c02c8178d10092962b235a5b0"></script><script>window.publiiThemeMenuConfig={mobileMenuMode:'sidebar',animationSpeed:300,submenuWidth: 'auto',doubleClickTime:500,mobileMenuExpandableSubmenus:true,relatedContainerForOverlayMenuSelector:'.top'};</script><script>var images = document.querySelectorAll('img[loading]');
+        for (var i = 0; i < images.length; i++) {
+            if (images[i].complete) {
+                images[i].classList.add('is-loaded');
+            } else {
+                images[i].addEventListener('load', function () {
+                    this.classList.add('is-loaded');
+                }, false);
+            }
+        }</script></body></html>
